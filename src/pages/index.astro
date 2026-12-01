@@ -8,12 +8,12 @@ const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 const registration = registrationMessages[registrationStatus];
 const formOpen = registrationStatus === "open";
-const registrationHref = formOpen ? edition.formUrl : "#inscription";
+const registrationHref = formOpen ? edition.formUrl : "#parcours";
 ---
 
 <BaseLayout
-  title="SOWLY — Édition Noël 2026 | Des attentions qui restent"
-  description="Une correspondance postale imaginée par Solène. Les inscriptions à l’édition Noël 2026 sont ouvertes jusqu’au 14 décembre, dans la limite des 20 premières places."
+  title="SOWLY — Correspondance postale | Édition Noël 2026"
+  description="SOWLY fait circuler des cartes personnelles réalisées à la main. Découvrez les parcours de l’édition Noël 2026 et participez à cette correspondance postale."
 >
   <SiteHeader />
 
@@ -34,7 +34,6 @@ const registrationHref = formOpen ? edition.formUrl : "#inscription";
         <p class="hero-intro">
           À l’heure où tout se partage instantanément, prenons le temps d’écrire et d’envoyer quelque chose de personnel.
         </p>
-        <p class="hero-byline">Un projet indépendant de correspondance postale, imaginé et organisé par Solène, connue en ligne sous le pseudonyme Sow_lene.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#parcours">Découvrir les parcours <span aria-hidden="true">↓</span></a>
           <a class="text-link" href={registrationHref} target={formOpen ? "_blank" : undefined} rel={formOpen ? "noopener noreferrer" : undefined}>
@@ -42,7 +41,7 @@ const registrationHref = formOpen ? edition.formUrl : "#inscription";
             {formOpen && <span class="visually-hidden"> (ouvre un nouvel onglet)</span>}
           </a>
         </div>
-        <p class="opening-note">{registration.label} · {edition.capacity} premières inscriptions retenues · Clôture le {edition.closingDate} à {edition.closingTime}</p>
+        <p class="opening-note">{registration.label} · Clôture le {edition.closingDate} à {edition.closingTime}, ou dès attribution des {edition.capacity} places.</p>
       </div>
       <a class="hero-scroll" href="#le-projet"><span aria-hidden="true">↓</span> Faire défiler</a>
     </section>
@@ -55,8 +54,8 @@ const registrationHref = formOpen ? edition.formUrl : "#inscription";
           <h2 id="intro-title">Remettre le courrier<br /><em>au cœur du quotidien.</em></h2>
         </div>
         <div class="intro-text">
-          <p>SOWLY fait circuler des cartes personnelles, imaginées et réalisées à la main. Chaque édition est une invitation à ralentir, à créer et à retrouver le plaisir de recevoir du courrier.</p>
-          <p>La première édition, Noël 2026, est organisée par Solène. Elle est gratuite, personnelle et ouverte aux personnes majeures.</p>
+          <p>SOWLY fait circuler des cartes personnelles, imaginées et réalisées à la main.</p>
+          <p>Je suis Solène, connue en ligne sous le nom de Sow_lene. Noël 2026 est la première édition de ce projet personnel.</p>
           <a class="text-link" href="#fonctionnement">Comment ça marche ? <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -78,10 +77,6 @@ const registrationHref = formOpen ? edition.formUrl : "#inscription";
         <div class="pathway-grid">
           {pathways.map((pathway) => <PathwayCard {...pathway} />)}
         </div>
-        <div class="pathways-footnote">
-          <span class="wax-dot" aria-hidden="true">S</span>
-          <p>Pas d’équivalence de valeur à rechercher : chaque carte est avant tout une attention personnelle.</p>
-        </div>
       </div>
     </section>
 
@@ -91,7 +86,7 @@ const registrationHref = formOpen ? edition.formUrl : "#inscription";
         <div class="steps-heading">
           <p class="eyebrow">Une édition, quelques étapes</p>
           <h2 id="steps-title">Du premier mot<br /><em>à la boîte aux lettres.</em></h2>
-          <p>Les inscriptions sont ouvertes. Les {edition.capacity} premières inscriptions complètes et conformes sont retenues; le formulaire ferme le {edition.closingDate} à {edition.closingTime}, ou plus tôt si les places sont attribuées.</p>
+          <p>De l’inscription à l’envoi, chaque parcours suit quelques étapes.</p>
         </div>
         <ol class="steps-list">
           {steps.map((step) => (
@@ -109,7 +104,7 @@ const registrationHref = formOpen ? edition.formUrl : "#inscription";
         <div>
           <p class="eyebrow">Avant de participer</p>
           <h3>Une édition à taille humaine.</h3>
-          <p>Participation gratuite, ouverte aux personnes de 18 ans et plus partout dans le monde. Une inscription par personne. Les {edition.capacity} premières inscriptions complètes et conformes sont retenues, dans l’ordre de réception.</p>
+          <p>Participation gratuite, ouverte aux personnes de 18 ans et plus partout dans le monde. Une inscription par personne pour cette édition.</p>
         </div>
       </div>
     </section>
@@ -161,40 +156,25 @@ const registrationHref = formOpen ? edition.formUrl : "#inscription";
       </div>
     </section>
 
-    <section class="registration-section" id="inscription" aria-labelledby="registration-title">
-      <div class="registration-inner section-shell">
-        <div>
-          <p class="eyebrow">{registration.label}</p>
-          <h2 id="registration-title">{registration.title}</h2>
-          <p>{registration.description}</p>
-        </div>
-        <a class="button button-light" href={formOpen ? edition.formUrl : "#parcours"} target={formOpen ? "_blank" : undefined} rel={formOpen ? "noopener noreferrer" : undefined}>
-          {formOpen ? registration.button : registration.button} <span aria-hidden="true">{formOpen ? "↗" : "↓"}</span>
-          {formOpen && <span class="visually-hidden"> (ouvre un nouvel onglet)</span>}
-        </a>
-      </div>
-    </section>
-
-    <section class="closing-section" aria-labelledby="closing-title">
+    <section class="closing-section" id="inscription" aria-labelledby="closing-title">
       <div class="closing-art" aria-hidden="true">
         <img src={`${base}images/three-letters.jpg`} alt="" loading="lazy" />
       </div>
       <div class="closing-copy">
-        <p class="eyebrow">Édition {edition.name}</p>
-        <h2 id="closing-title">Une carte vous<br /><em>attend peut-être.</em></h2>
-        <p>Découvrez les parcours et choisissez votre manière de participer à cette première édition.</p>
+        <p class="eyebrow">{registration.label} · Édition {edition.name}</p>
+        <h2 id="closing-title">{registration.title}</h2>
+        <p>{registration.description}</p>
         <a class="button button-light" href={registrationHref} target={formOpen ? "_blank" : undefined} rel={formOpen ? "noopener noreferrer" : undefined}>
           {formOpen ? "Accéder au formulaire Tally" : registration.button} <span aria-hidden="true">{formOpen ? "↗" : "↓"}</span>
           {formOpen && <span class="visually-hidden"> (ouvre un nouvel onglet)</span>}
         </a>
-        <p class="closing-date">Clôture le {edition.closingDate} à {edition.closingTime} · {edition.capacity} places</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <a class="footer-brand" href="#accueil">SOWLY <span>— Des attentions qui restent.</span></a>
-    <p>Un projet personnel imaginé et organisé par Solène · Sow_lene</p>
+    <p>Correspondance postale indépendante</p>
     <a href="#conditions">Conditions de participation</a>
     <a href="#confidentialite">Confidentialité</a>
     <span class="footer-edition">Noël 2026</span>

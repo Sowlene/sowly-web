@@ -24,19 +24,19 @@ export const registrationMessages = {
   open: {
     label: "Inscriptions ouvertes",
     title: "Votre courrier peut commencer ici.",
-    description: `Les ${edition.capacity} premières inscriptions complètes et conformes seront retenues, dans l’ordre de réception. Les inscriptions ferment le ${closingDeadline}, ou plus tôt si les ${edition.capacity} places sont attribuées.`,
+    description: "Choisissez votre parcours et complétez le formulaire Tally pour participer à cette édition.",
     button: "Participer via Tally",
   },
   full: {
     label: "Capacité atteinte",
     title: `Les ${edition.capacity} places sont attribuées.`,
-    description: "Le formulaire est fermé. Les places ont été attribuées aux premières inscriptions complètes et conformes reçues.",
+    description: "Le formulaire est fermé. Les places ont été attribuées aux premières inscriptions complètes et conformes reçues. Aucune liste d’attente ne sera constituée.",
     button: "Revoir les parcours",
   },
   closed: {
     label: "Inscriptions terminées",
     title: "Cette édition a refermé son courrier.",
-    description: "Les inscriptions de Noël 2026 sont clôturées. Merci d’avoir pris part à cette première édition de SOWLY.",
+    description: "Les inscriptions de Noël 2026 sont clôturées. Merci pour votre intérêt envers cette première édition de SOWLY.",
     button: "Revoir les parcours",
   },
 } satisfies Record<RegistrationStatus, { label: string; title: string; description: string; button: string }>;
@@ -75,12 +75,12 @@ export const steps = [
   {
     number: "01",
     title: "Choisissez votre parcours",
-    description: "Une participation par personne, parmi les parcours Recevoir, Envoyer ou Échanger.",
+    description: "Parmi les parcours Recevoir, Envoyer ou Échanger.",
   },
   {
     number: "02",
     title: "Envoyez votre inscription",
-    description: "Le formulaire Tally est traité dans un délai de 72 heures maximum. Les places suivent l’ordre de réception des inscriptions complètes et conformes.",
+    description: "Le formulaire Tally est traité dans un délai de 72 heures maximum.",
   },
   {
     number: "03",
