@@ -1,0 +1,201 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import PathwayCard from "../components/PathwayCard.astro";
+import { edition, faqs, pathways, registrationMessages, registrationStatus, steps } from "../data/edition";
+
+const base = import.meta.env.BASE_URL;
+const registration = registrationMessages[registrationStatus];
+const formOpen = registrationStatus === "open";
+const registrationHref = formOpen ? edition.formUrl : "#inscription";
+---
+
+<BaseLayout
+  title="SOWLY — Édition Noël 2026 | Des attentions qui restent"
+  description="Une correspondance postale imaginée par Solène. Découvrez les trois parcours de l’édition Noël 2026 et participez à partir du 7 décembre."
+>
+  <SiteHeader />
+
+  <main id="contenu">
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="hero-art">
+        <img
+          src={`${base}images/hero-envelope.jpg`}
+          alt="Enveloppe ancienne cachetée à la cire, entourée de lettres, d’un livre et d’une plume, peinte à l’aquarelle."
+          fetchpriority="high"
+        />
+        <span class="art-caption">Une lettre, une attention, un souvenir.</span>
+      </div>
+      <div class="hero-copy">
+        <p class="edition-label"><span></span> Édition {edition.name}</p>
+        <p class="wordmark" aria-hidden="true">SOWLY</p>
+        <h1 id="hero-title">Des attentions<br /><em>qui restent.</em></h1>
+        <p class="hero-intro">
+          À l’heure où tout se partage instantanément, prenons le temps d’écrire et d’envoyer quelque chose de personnel.
+        </p>
+        <p class="hero-byline">Un projet indépendant de correspondance postale, imaginé et organisé par Solène, connue en ligne sous le pseudonyme Sow_lene.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#parcours">Découvrir les parcours <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href={registrationHref} target={formOpen ? "_blank" : undefined} rel={formOpen ? "noopener noreferrer" : undefined}>
+            {formOpen ? "Ouvrir le formulaire Tally" : registration.button} <span aria-hidden="true">{formOpen ? "↗" : "↓"}</span>
+            {formOpen && <span class="visually-hidden"> (ouvre un nouvel onglet)</span>}
+          </a>
+        </div>
+        <p class="opening-note">{registration.label} · {edition.duration} · {edition.capacity} places maximum</p>
+      </div>
+      <a class="hero-scroll" href="#le-projet"><span aria-hidden="true">↓</span> Faire défiler</a>
+    </section>
+
+    <section class="intro-section section-shell" id="le-projet" aria-labelledby="intro-title">
+      <div class="section-marker"><span>01</span> Le projet</div>
+      <div class="intro-grid">
+        <div>
+          <p class="eyebrow">Un peu de papier, beaucoup d’attention</p>
+          <h2 id="intro-title">Remettre le courrier<br /><em>au cœur du quotidien.</em></h2>
+        </div>
+        <div class="intro-text">
+          <p>SOWLY fait circuler des cartes personnelles, imaginées et réalisées à la main. Chaque édition est une invitation à ralentir, à créer et à retrouver le plaisir de recevoir du courrier.</p>
+          <p>La première édition, Noël 2026, est organisée par Solène. Elle est gratuite, personnelle et ouverte aux personnes majeures.</p>
+          <a class="text-link" href="#fonctionnement">Comment ça marche ? <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="edition-stamp">
+        <span class="stamp-top">ÉDITION</span>
+        <strong>{edition.capacity}</strong>
+        <span class="stamp-bottom">PLACES MAX.</span>
+      </div>
+    </section>
+
+    <section class="pathways-section" id="parcours" aria-labelledby="pathways-title">
+      <div class="section-shell">
+        <div class="section-marker section-marker-light"><span>02</span> Les parcours</div>
+        <div class="section-heading">
+          <p class="eyebrow">À chacun sa façon de correspondre</p>
+          <h2 id="pathways-title">Trois façons<br /><em>de faire circuler une lettre.</em></h2>
+          <p>Choisissez le parcours qui vous ressemble. Il n’y a pas d’échange imposé entre participants.</p>
+        </div>
+        <div class="pathway-grid">
+          {pathways.map((pathway) => <PathwayCard {...pathway} />)}
+        </div>
+        <div class="pathways-footnote">
+          <span class="wax-dot" aria-hidden="true">S</span>
+          <p>Pas d’équivalence de valeur à rechercher : chaque carte est avant tout une attention personnelle.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section section-shell" id="fonctionnement" aria-labelledby="steps-title">
+      <div class="section-marker"><span>03</span> Le fonctionnement</div>
+      <div class="steps-grid">
+        <div class="steps-heading">
+          <p class="eyebrow">Une édition, quelques étapes</p>
+          <h2 id="steps-title">Du premier mot<br /><em>à la boîte aux lettres.</em></h2>
+          <p>Les inscriptions ouvrent le {edition.openingDate}. Elles restent ouvertes pendant {edition.duration}, ou jusqu’à l’attribution des {edition.capacity} places.</p>
+        </div>
+        <ol class="steps-list">
+          {steps.map((step) => (
+            <li>
+              <span class="step-number">{step.number}</span>
+              <div><h3>{step.title}</h3><p>{step.description}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="conditions-band" id="conditions">
+          <div class="conditions-icon" aria-hidden="true">
+            <img src={`${base}images/letter-condition.jpg`} alt="" loading="lazy" />
+          </div>
+        <div>
+          <p class="eyebrow">Avant de participer</p>
+          <h3>Une édition à taille humaine.</h3>
+          <p>Participation gratuite, réservée aux 18 ans et plus. Une inscription par personne. Les places sont attribuées selon l’ordre de réception des inscriptions complètes et conformes; une liste d’attente chronologique prend le relais une fois la capacité atteinte.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="questions" aria-labelledby="faq-title">
+      <div class="section-shell faq-grid">
+        <div class="faq-heading">
+          <div class="section-marker"><span>04</span> Les questions</div>
+          <p class="eyebrow">Quelques précisions</p>
+          <h2 id="faq-title">Avant de<br /><em>prendre la plume.</em></h2>
+          <p>Une question reste sans réponse ? Vous pourrez écrire à Solène après votre inscription.</p>
+        </div>
+        <div class="faq-list">
+          {faqs.map((faq) => (
+            <details class="faq-item">
+              <summary>{faq.question}<span aria-hidden="true"></span></summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+          <details class="faq-item">
+            <summary>Comment mes informations personnelles sont-elles utilisées ?<span aria-hidden="true"></span></summary>
+            <p>Les informations sont recueillies via le formulaire Tally et utilisées pour organiser la participation et les envois postaux. Les détails de conservation et de suppression sont précisés dans la notice de confidentialité.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy-section section-shell" id="confidentialite" aria-labelledby="privacy-title">
+      <div class="privacy-mark" aria-hidden="true">SO</div>
+      <div>
+        <p class="eyebrow">Vos informations</p>
+        <h2 id="privacy-title">La correspondance reste<br /><em>entre nous.</em></h2>
+        <div class="privacy-copy">
+          <p>Le site SOWLY ne recueille aucune inscription. Les réponses sont envoyées au formulaire Tally et servent uniquement à organiser cette édition, communiquer avec les participants et acheminer les cartes. Les coordonnées postales ne sont jamais partagées avec les autres participants.</p>
+          <p>Les réponses sont supprimées de l’espace Tally après l’envoi postal prévu par le parcours concerné, au plus tard dans les deux mois qui suivent cet envoi. Tally conserve les réponses supprimées dans la corbeille pendant 90 jours, durant lesquels elles peuvent être restaurées; Tally indique également effacer définitivement les copies de sauvegarde dans les 90 jours suivant leur suppression.</p>
+          <p>Pour poser une question ou demander l’accès, la correction ou la suppression de votre réponse, répondez à l’email de validation ou d’instruction envoyé par Solène.</p>
+          <p>GitHub Pages, qui héberge ce site, indique consigner l’adresse IP des visiteurs pour des raisons de sécurité. Ces journaux de visite sont distincts des réponses au formulaire.</p>
+        </div>
+        <div class="privacy-links">
+          <a class="text-link" href="https://tally.so/help/gdpr" target="_blank" rel="noopener noreferrer">
+            En savoir plus sur les données et les réponses Tally <span aria-hidden="true">↗</span>
+            <span class="visually-hidden"> (ouvre un nouvel onglet)</span>
+          </a>
+          <a class="text-link" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener noreferrer">
+            Données de visite de GitHub Pages <span aria-hidden="true">↗</span>
+            <span class="visually-hidden"> (ouvre un nouvel onglet)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="registration-section" id="inscription" aria-labelledby="registration-title">
+      <div class="registration-inner section-shell">
+        <div>
+          <p class="eyebrow">{registration.label}</p>
+          <h2 id="registration-title">{registration.title}</h2>
+          <p>{registration.description}</p>
+        </div>
+        <a class="button button-light" href={formOpen ? edition.formUrl : "#parcours"} target={formOpen ? "_blank" : undefined} rel={formOpen ? "noopener noreferrer" : undefined}>
+          {formOpen ? registration.button : registration.button} <span aria-hidden="true">{formOpen ? "↗" : "↓"}</span>
+          {formOpen && <span class="visually-hidden"> (ouvre un nouvel onglet)</span>}
+        </a>
+      </div>
+    </section>
+
+    <section class="closing-section" aria-labelledby="closing-title">
+      <div class="closing-art" aria-hidden="true">
+        <img src={`${base}images/three-letters.jpg`} alt="" loading="lazy" />
+      </div>
+      <div class="closing-copy">
+        <p class="eyebrow">Édition {edition.name}</p>
+        <h2 id="closing-title">Une carte vous<br /><em>attend peut-être.</em></h2>
+        <p>Découvrez les parcours et choisissez votre manière de participer à cette première édition.</p>
+        <a class="button button-light" href={registrationHref} target={formOpen ? "_blank" : undefined} rel={formOpen ? "noopener noreferrer" : undefined}>
+          {formOpen ? "Accéder au formulaire Tally" : registration.button} <span aria-hidden="true">{formOpen ? "↗" : "↓"}</span>
+          {formOpen && <span class="visually-hidden"> (ouvre un nouvel onglet)</span>}
+        </a>
+        <p class="closing-date">Ouverture le {edition.openingDate} · places limitées à {edition.capacity}</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#accueil">SOWLY <span>— Des attentions qui restent.</span></a>
+    <p>Un projet personnel imaginé et organisé par Solène · Sow_lene</p>
+    <a href="#conditions">Conditions de participation</a>
+    <a href="#confidentialite">Confidentialité</a>
+    <span class="footer-edition">Noël 2026</span>
+  </footer>
+</BaseLayout>

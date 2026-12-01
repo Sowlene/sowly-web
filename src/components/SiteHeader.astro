@@ -1,0 +1,27 @@
+---
+import { edition, registrationStatus } from "../data/edition";
+const base = import.meta.env.BASE_URL;
+const formOpen = registrationStatus === "open";
+---
+
+<header class="site-header">
+  <a class="brand" href="#accueil" aria-label="SOWLY — accueil">
+    <img src={`${base}favicon.svg`} alt="" width="42" height="42" />
+    <span>SOWLY</span>
+  </a>
+  <nav aria-label="Navigation principale">
+    <a href="#le-projet">Le projet</a>
+    <a href="#parcours">Les parcours</a>
+    <a href="#fonctionnement">Fonctionnement</a>
+    <a href="#questions">FAQ</a>
+  </nav>
+  <a
+    class="header-cta"
+    href={formOpen ? edition.formUrl : "#inscription"}
+    target={formOpen ? "_blank" : undefined}
+    rel={formOpen ? "noopener noreferrer" : undefined}
+  >
+    {formOpen ? "Tally" : "Inscriptions"} <span aria-hidden="true">{formOpen ? "↗" : "↓"}</span>
+    {formOpen && <span class="visually-hidden"> (ouvre un nouvel onglet)</span>}
+  </a>
+</header>

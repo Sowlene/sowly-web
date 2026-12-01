@@ -1,0 +1,28 @@
+---
+interface Props {
+  letter: string;
+  title: string;
+  image: string;
+  imageAlt: string;
+  summary: string;
+  detail: string;
+  note: string;
+}
+
+const { letter, title, image, imageAlt, summary, detail, note } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<article class="pathway-card">
+  <div class="pathway-image-wrap">
+    <img class="pathway-image" src={`${base}images/${image}`} alt={imageAlt} loading="lazy" />
+    <span class="pathway-letter">{letter}</span>
+  </div>
+  <div class="pathway-copy">
+    <p class="eyebrow">Parcours {letter}</p>
+    <h3>{title}</h3>
+    <p class="pathway-summary">{summary}</p>
+    <p>{detail}</p>
+    <p class="pathway-note">{note}</p>
+  </div>
+</article>

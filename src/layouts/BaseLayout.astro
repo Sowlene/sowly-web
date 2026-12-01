@@ -1,0 +1,40 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "SOWLY — Des attentions qui restent",
+  description = "Un projet indépendant de correspondance postale imaginé par Solène, connue sous le pseudonyme Sow_lene.",
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const siteOrigin = Astro.site ?? Astro.url;
+const socialImage = new URL(`${base}images/letter-on-book.png`, siteOrigin);
+const canonicalUrl = new URL(base, siteOrigin);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f0e7d8" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content="Une lettre cachetée posée sur un livre ancien, peinte à l’aquarelle." />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <slot />
+  </body>
+</html>
