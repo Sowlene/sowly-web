@@ -1,6 +1,7 @@
 ---
 import { edition, registrationStatus } from "../data/edition";
-const base = import.meta.env.BASE_URL;
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 const formOpen = registrationStatus === "open";
 ---
 
