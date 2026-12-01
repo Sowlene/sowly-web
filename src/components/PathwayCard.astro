@@ -10,7 +10,8 @@ interface Props {
 }
 
 const { letter, title, image, imageAlt, summary, detail, note } = Astro.props;
-const base = import.meta.env.BASE_URL;
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 ---
 
 <article class="pathway-card">

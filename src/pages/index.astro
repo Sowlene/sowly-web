@@ -4,7 +4,8 @@ import SiteHeader from "../components/SiteHeader.astro";
 import PathwayCard from "../components/PathwayCard.astro";
 import { edition, faqs, pathways, registrationMessages, registrationStatus, steps } from "../data/edition";
 
-const base = import.meta.env.BASE_URL;
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 const registration = registrationMessages[registrationStatus];
 const formOpen = registrationStatus === "open";
 const registrationHref = formOpen ? edition.formUrl : "#inscription";
