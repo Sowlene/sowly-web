@@ -13,7 +13,7 @@ const registrationHref = formOpen ? edition.formUrl : "#inscription";
 
 <BaseLayout
   title="SOWLY — Édition Noël 2026 | Des attentions qui restent"
-  description="Une correspondance postale imaginée par Solène. Découvrez les trois parcours de l’édition Noël 2026 et participez à partir du 7 décembre."
+  description="Une correspondance postale imaginée par Solène. Les inscriptions à l’édition Noël 2026 sont ouvertes jusqu’au 14 décembre, dans la limite des 20 premières places."
 >
   <SiteHeader />
 
@@ -38,11 +38,11 @@ const registrationHref = formOpen ? edition.formUrl : "#inscription";
         <div class="hero-actions">
           <a class="button button-primary" href="#parcours">Découvrir les parcours <span aria-hidden="true">↓</span></a>
           <a class="text-link" href={registrationHref} target={formOpen ? "_blank" : undefined} rel={formOpen ? "noopener noreferrer" : undefined}>
-            {formOpen ? "Ouvrir le formulaire Tally" : registration.button} <span aria-hidden="true">{formOpen ? "↗" : "↓"}</span>
+            {formOpen ? "S’inscrire via Tally" : registration.button} <span aria-hidden="true">{formOpen ? "↗" : "↓"}</span>
             {formOpen && <span class="visually-hidden"> (ouvre un nouvel onglet)</span>}
           </a>
         </div>
-        <p class="opening-note">{registration.label} · {edition.duration} · {edition.capacity} places maximum</p>
+        <p class="opening-note">{registration.label} · {edition.capacity} premières inscriptions retenues · Clôture le {edition.closingDate} à {edition.closingTime}</p>
       </div>
       <a class="hero-scroll" href="#le-projet"><span aria-hidden="true">↓</span> Faire défiler</a>
     </section>
@@ -91,7 +91,7 @@ const registrationHref = formOpen ? edition.formUrl : "#inscription";
         <div class="steps-heading">
           <p class="eyebrow">Une édition, quelques étapes</p>
           <h2 id="steps-title">Du premier mot<br /><em>à la boîte aux lettres.</em></h2>
-          <p>Les inscriptions ouvrent le {edition.openingDate}. Elles restent ouvertes pendant {edition.duration}, ou jusqu’à l’attribution des {edition.capacity} places.</p>
+          <p>Les inscriptions sont ouvertes. Les {edition.capacity} premières inscriptions complètes et conformes sont retenues; le formulaire ferme le {edition.closingDate} à {edition.closingTime}, ou plus tôt si les places sont attribuées.</p>
         </div>
         <ol class="steps-list">
           {steps.map((step) => (
@@ -109,7 +109,7 @@ const registrationHref = formOpen ? edition.formUrl : "#inscription";
         <div>
           <p class="eyebrow">Avant de participer</p>
           <h3>Une édition à taille humaine.</h3>
-          <p>Participation gratuite, réservée aux 18 ans et plus. Une inscription par personne. Les places sont attribuées selon l’ordre de réception des inscriptions complètes et conformes; une liste d’attente chronologique prend le relais une fois la capacité atteinte.</p>
+          <p>Participation gratuite, ouverte aux personnes de 18 ans et plus partout dans le monde. Une inscription par personne. Les {edition.capacity} premières inscriptions complètes et conformes sont retenues, dans l’ordre de réception.</p>
         </div>
       </div>
     </section>
@@ -187,7 +187,7 @@ const registrationHref = formOpen ? edition.formUrl : "#inscription";
           {formOpen ? "Accéder au formulaire Tally" : registration.button} <span aria-hidden="true">{formOpen ? "↗" : "↓"}</span>
           {formOpen && <span class="visually-hidden"> (ouvre un nouvel onglet)</span>}
         </a>
-        <p class="closing-date">Ouverture le {edition.openingDate} · places limitées à {edition.capacity}</p>
+        <p class="closing-date">Clôture le {edition.closingDate} à {edition.closingTime} · {edition.capacity} places</p>
       </div>
     </section>
   </main>

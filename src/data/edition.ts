@@ -1,7 +1,7 @@
 export const edition = {
   name: "Noël 2026",
-  openingDate: "7 décembre 2026",
-  duration: "7 jours maximum",
+  closingDate: "14 décembre 2026",
+  closingTime: "9 h, heure suisse (CET, UTC+1)",
   capacity: 20,
   formUrl: "https://tally.so/r/9NQg5V",
   languages: ["Français", "Anglais", "Espagnol", "Italien", "Japonais"],
@@ -9,26 +9,28 @@ export const edition = {
 
 export type RegistrationStatus = "upcoming" | "open" | "full" | "closed";
 
-// Modifier cet état avant chaque publication pour qu’il corresponde à Tally.
-export const registrationStatus: RegistrationStatus = "upcoming";
+// Modifier cet état pour qu’il corresponde au formulaire Tally.
+export const registrationStatus: RegistrationStatus = "open";
+
+const closingDeadline = `${edition.closingDate} à ${edition.closingTime}`;
 
 export const registrationMessages = {
   upcoming: {
-    label: "Ouverture prochaine",
-    title: `Les inscriptions ouvrent le ${edition.openingDate}.`,
-    description: "Le formulaire Tally sera accessible à partir de cette date. L’inscription dure au maximum sept jours et peut fermer plus tôt si les 20 places sont attribuées.",
+    label: "Inscriptions bientôt ouvertes",
+    title: "Le courrier ouvrira bientôt.",
+    description: "Les informations d’ouverture seront annoncées ici.",
     button: "Découvrir les parcours",
   },
   open: {
     label: "Inscriptions ouvertes",
     title: "Votre courrier peut commencer ici.",
-    description: `Les inscriptions sont ouvertes pour l’édition Noël 2026. Elles ferment après sept jours au maximum ou plus tôt si les ${edition.capacity} places sont attribuées.`,
+    description: `Les ${edition.capacity} premières inscriptions complètes et conformes seront retenues, dans l’ordre de réception. Les inscriptions ferment le ${closingDeadline}, ou plus tôt si les ${edition.capacity} places sont attribuées.`,
     button: "Participer via Tally",
   },
   full: {
     label: "Capacité atteinte",
     title: `Les ${edition.capacity} places sont attribuées.`,
-    description: "Le formulaire est fermé. Les inscriptions complètes et conformes déjà reçues au-delà des 20 places forment une liste d’attente chronologique. Aucune nouvelle inscription n’est prise après la fermeture.",
+    description: "Le formulaire est fermé. Les places ont été attribuées aux premières inscriptions complètes et conformes reçues.",
     button: "Revoir les parcours",
   },
   closed: {
@@ -88,22 +90,22 @@ export const steps = [
   {
     number: "04",
     title: "Laissez le courrier voyager",
-    description: "SOWLY prépare chaque carte avec soin. Les délais postaux varient et aucune date de livraison ne peut être garantie.",
+    description: "SOWLY prépare chaque carte avec soin et l’envoie depuis la Suisse. Les délais postaux varient et aucune date de livraison ne peut être garantie.",
   },
 ];
 
 export const faqs = [
   {
     question: "Qui peut participer ?",
-    answer: "La participation est gratuite et réservée aux personnes âgées de 18 ans ou plus. Une seule participation est acceptée par personne pour cette édition.",
+    answer: "La participation est gratuite et ouverte aux personnes âgées de 18 ans ou plus, partout dans le monde. Une seule participation est acceptée par personne pour cette édition.",
   },
   {
-    question: "Quand ouvrent les inscriptions ?",
-    answer: `Les inscriptions ouvrent le ${edition.openingDate} pour une durée maximale de ${edition.duration}. Elles fermeront plus tôt si les ${edition.capacity} places sont attribuées.`,
+    question: "Jusqu’à quand puis-je m’inscrire ?",
+    answer: `Les inscriptions ferment le ${closingDeadline}, ou plus tôt dès que les ${edition.capacity} places sont attribuées.`,
   },
   {
     question: "Comment sont attribuées les places ?",
-    answer: "Les places sont attribuées dans l’ordre de réception des inscriptions complètes et conformes. Une liste d’attente est ensuite organisée chronologiquement.",
+    answer: `Les ${edition.capacity} places sont attribuées aux premières inscriptions complètes et conformes reçues via Tally, dans l’ordre d’arrivée.`,
   },
   {
     question: "Dans quelles langues puis-je écrire ?",
@@ -115,6 +117,6 @@ export const faqs = [
   },
   {
     question: "Quand ma carte arrivera-t-elle ?",
-    answer: "Les délais dépendent des services postaux et du pays de destination. Aucune date de livraison ne peut être garantie.",
+    answer: "Les cartes sont envoyées depuis la Suisse. Les délais dépendent des services postaux et du pays de destination. Aucune date de livraison ne peut être garantie.",
   },
 ];
