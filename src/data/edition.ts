@@ -10,7 +10,7 @@ export const edition = {
 export type RegistrationStatus = "upcoming" | "open" | "full" | "closed";
 
 // Modifier cet état pour qu’il corresponde au formulaire Tally.
-export const registrationStatus: RegistrationStatus = "open";
+export const registrationStatus: RegistrationStatus = "full";
 
 const closingDeadline = `${edition.closingDate} à ${edition.closingTime}`;
 
@@ -29,7 +29,7 @@ export const registrationMessages = {
   },
   full: {
     label: "Capacité atteinte",
-    title: `Les ${edition.capacity} places sont attribuées.`,
+    title: "Les inscriptions à SOWLY Noël 2026 sont complètes.",
     description: "Le formulaire est fermé. Les places ont été attribuées aux premières inscriptions complètes et conformes reçues. Aucune liste d’attente ne sera constituée.",
     button: "Revoir les parcours",
   },
@@ -95,6 +95,14 @@ export const steps = [
 ];
 
 export const faqs = [
+  {
+    question: "Je n’ai pas reçu le mail de SOWLY. Que faire ?",
+    answer: "Pensez à vérifier votre dossier de courriers indésirables ou de spams : certains mails de SOWLY peuvent y être redirigés.",
+  },
+  {
+    question: "L’adresse d’envoi peut-elle changer ?",
+    answer: "Pour les personnes qui ont choisi d’envoyer une carte à Sow_lene via SOWLY ou de participer à un échange, l’adresse postale est communiquée par e-mail. Le contrat de boîte postale étant établi pour trois mois, l’adresse pourra changer lors d’une prochaine édition, s’il y en a une. Pensez à toujours suivre les informations indiquées dans le mail de l’édition concernée.",
+  },
   {
     question: "Qui peut participer ?",
     answer: "La participation est gratuite et ouverte aux personnes âgées de 18 ans ou plus, partout dans le monde. Une seule participation est acceptée par personne pour cette édition.",
