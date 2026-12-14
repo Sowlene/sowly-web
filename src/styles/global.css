@@ -76,6 +76,12 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .site-header nav a { color: rgba(38, 35, 35, .8); transition: color .2s ease; }
 .site-header nav a:hover, .footer-brand:hover { color: var(--bordeaux); }
 
+.mail-reminder { display: flex; align-items: center; justify-content: center; gap: .75rem; padding: .8rem 1.25rem; background: var(--apricot); color: var(--bordeaux-deep); text-align: center; }
+.mail-reminder p { max-width: 72rem; margin: 0; font-size: .82rem; line-height: 1.5; }
+.mail-reminder strong { font-weight: 700; }
+.mail-reminder a { margin-left: .25rem; font-weight: 700; text-underline-offset: .18rem; }
+.mail-reminder-icon { flex: 0 0 auto; font-size: 1.2rem; line-height: 1; }
+
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(24rem, .94fr); min-height: min(48rem, calc(100svh - 5.3rem)); background: var(--cream-light); overflow: hidden; }
 .hero-art { position: relative; min-height: 38rem; overflow: hidden; background: #8b4d39; }
 .hero-art::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, rgba(30, 19, 17, .04), transparent 60%), linear-gradient(0deg, rgba(36, 20, 16, .35), transparent 30%); pointer-events: none; }
