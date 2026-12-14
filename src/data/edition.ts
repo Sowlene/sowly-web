@@ -30,7 +30,7 @@ export const registrationMessages = {
   full: {
     label: "Capacité atteinte",
     title: "Les inscriptions à SOWLY Noël 2026 sont complètes.",
-    description: "Le formulaire est fermé. Les places ont été attribuées aux premières inscriptions complètes et conformes reçues. Aucune liste d’attente ne sera constituée.",
+    description: "Les 20 places ont trouvé leur destinataire ! Les inscriptions sont closes pour cette édition et aucune liste d’attente ne sera ouverte. Merci d’avoir été au rendez-vous ! J’y aurais jamais cru !",
     button: "Revoir les parcours",
   },
   closed: {
