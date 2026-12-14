@@ -96,8 +96,8 @@ export const steps = [
 
 export const faqs = [
   {
-    question: "Je n’ai pas reçu le mail de SOWLY. Que faire ?",
-    answer: "Pensez à vérifier votre dossier de courriers indésirables ou de spams : certains mails de SOWLY peuvent y être redirigés.",
+    question: "Je n’ai pas reçu le ou les e-mails de SOWLY. Que faire ?",
+    answer: "Un ou deux e-mails de SOWLY devaient vous parvenir le 14 décembre 2026, selon votre parcours. Si vous ne les avez pas reçus, pensez à vérifier votre dossier de courriers indésirables (spams).",
   },
   {
     question: "L’adresse d’envoi peut-elle changer ?",
